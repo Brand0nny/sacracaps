@@ -1,0 +1,58 @@
+﻿@model List<sacracaps.Models.Carrito>
+
+@{
+    decimal total = 0;
+    foreach(var item in Model) { total += item.Producto.Precio * item.Cantidad; }
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-7">
+            <h3>Datos de Envío</h3>
+            <form asp-action="Procesar" method="post" class="card p-4 shadow-sm">
+                
+                <div class="mb-3">
+                    <label>Nombre Completo:</label>
+                    <input type="text" class="form-control" required placeholder="Ej. Juan Pérez" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Dirección de Entrega:</label>
+                    <input type="text" class="form-control" required placeholder="Calle, Número, Colonia" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Teléfono:</label>
+                    <input type="tel" class="form-control" required />
+                </div>
+
+                <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+                    Confirmar y Pagar $@total
+                </button>
+            </form>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card bg-light">
+                <div class="card-header bg-dark text-white">Resumen</div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>@item.Producto.Nombre</strong>
+                                <br>
+                                <small class="text-muted">Cant: @item.Cantidad</small>
+                            </div>
+                            <span>$@(item.Producto.Precio * item.Cantidad)</span>
+                        </li>
+                    }
+                    <li class="list-group-item d-flex justify-content-between bg-white">
+                        <strong>TOTAL</strong>
+                        <strong class="text-success" style="font-size: 1.2em;">$@total</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+﻿@model IEnumerable<sacracaps.Models.Gorra>
+
+<h2>Catálogo de Gorras</h2>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">Agregar Nueva Gorra</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Precio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gorra in Model)
+        {
+            <tr>
+                <td>@gorra.Nombre</td>
+                <td>@gorra.Marca</td>
+                <td>$@gorra.Precio</td>
+                <td>
+                <img src="@gorra.UrlImagen" style="width: 50px; height: 50px;"/>
+                </td>
+                <td>
+                <a asp-action="Editar" asp-route-id="@gorra.Id" class="btn btn-sm btn-warning">Editar</a>
+    <a asp-action="Eliminar" asp-route-id="@gorra.Id" class="btn btn-sm btn-danger">Eliminar</a>
+    </td>
+            </tr>
+        }
+    </tbody>
+</table>

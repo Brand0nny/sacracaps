@@ -1,0 +1,114 @@
+﻿@model IEnumerable<sacracaps.Models.Gorra>
+
+@{
+    ViewData["Title"] = "Catálogo";
+}
+<div id="carruselGorras" class="carousel slide mb-5 shadow" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carruselGorras" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carruselGorras" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carruselGorras" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active" data-bs-interval="4000">
+            <img src="https://i.ibb.co/ycLP4B8n/licgay.jpg" class="d-block w-100"
+                style="height: 400px; object-fit: cover; filter: brightness(70%);">
+            <div class="carousel-caption d-none d-md-block">
+                @* <h2 class="display-4 fw-bold">Estilo Urbano</h2> *@
+                <p class="lead">GORRAS PARA LICENCIADOS E INGENIEROS.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="4000">
+            <img src="https://i.ibb.co/0jrB8MsX/sisababy.jpg" class="d-block w-100"
+                style="height: 400px; object-fit: cover; filter: brightness(70%);">
+            <div class="carousel-caption d-none d-md-block">
+                @* <h2 class="display-4 fw-bold">Nueva Colección</h2> *@
+                <p class="lead">DISEÑOS EXTRAVAGANTES.</p>
+            </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="4000">
+            <img src="https://i.ibb.co/tTYCKwy5/Gemini-Generated-Image-5ugjbv5ugjbv5ugj.jpg"
+                class="d-block w-100" style="height: 400px; object-fit: cover; filter: brightness(70%);">
+            <div class="carousel-caption d-none d-md-block">
+                @* <h2 class="display-4 fw-bold">SacraCaps Originals</h2> *@
+                <p class="lead">CALIDAD LANDON.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carruselGorras" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carruselGorras" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+    </button>
+</div>
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Bienvenido a SacraCaps</h1>
+    <p>LAS MEJORES GORRAS DE BURGOS (PORQUE NO HAY OTRAS).</p>
+</div>
+
+<div class="row">
+    @foreach (var gorra in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+
+                @if (!string.IsNullOrEmpty(gorra.UrlImagen))
+                {
+                    
+                    <img src="@gorra.UrlImagen" class="card-img-top" alt="@gorra.Nombre"
+                        style="height: 250px; object-fit: cover;">
+                }
+                else
+                {
+                    <div class="d-flex align-items-center justify-content-center bg-light" style="height: 250px;">
+                        <span class="text-muted">Sin Imagen</span>
+                    </div>
+                }
+
+                <div class="card-body">
+                <a asp-controller="Home" asp-action="Detalle" asp-route-id="@gorra.Id">
+                    <h5 class="card-title">@gorra.Nombre</h5>
+                    </a>
+                    <p class="card-text text-muted">@gorra.Marca</p>
+                    <h4 class="text-primary">$@gorra.Precio</h4>
+                </div>
+
+                <div class="card-footer bg-white border-top-0">
+                    <div class="d-flex gap-2">
+                        @if (gorra.Stock > 0)
+                        {
+
+                            <a asp-controller="Carrito" asp-action="Agregar" asp-route-id="@gorra.Id" asp-route-origen="Home"
+                                class="btn btn-outline-primary flex-grow-1">
+                                Agregar al carrito
+                            </a>
+                            <a asp-controller="Carrito" asp-action="comprarAhora" asp-route-id="@gorra.Id"
+                                class="btn btn-success flex-grow-1">
+                                Comprar
+                            </a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-secondary" disabled>Agotado</button>
+                        }
+
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>

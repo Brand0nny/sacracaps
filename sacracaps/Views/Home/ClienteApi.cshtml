@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Consumiendo API";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Consumo de Web Service (API)</h1>
+    <p>Esta página carga los datos usando <strong>JavaScript fetch()</strong> consultando a <code>/api/GorrasApi</code></p>
+    
+    <button onclick="cargarDatos()" class="btn btn-primary mb-4">
+    SACRAPI
+    </button>
+</div>
+
+<div id="contenedor-gorras" class="row">
+    <div class="alert alert-secondary">Esperando datos...</div>
+</div>
+
+@section Scripts {
+<script>
+    function cargarDatos() {
+        var url = '/api/GorrasApi'; 
+
+        fetch(url)
+            .then(response => response.json()) 
+            .then(data => {
+                var html = "";
+                
+                data.forEach(gorra => {
+                    var imagen = gorra.urlImagen ? gorra.urlImagen : "https://via.placeholder.com/300?text=Sin+Imagen";
+
+                    html += `
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 shadow-sm">
+                                <img src="${imagen}" class="card-img-top" alt="${gorra.nombre}" style="height: 200px; object-fit: cover;">
+                                
+                                <div class="card-body">
+                                    <h5 class="card-title">${gorra.nombre}</h5>
+                                    <p class="text-muted">${gorra.marca}</p>
+                                    <h4 class="text-success">$${gorra.precio}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById("contenedor-gorras").innerHTML = html;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Hubo un error al consumir la API");
+            });
+    }
+</script>
+}

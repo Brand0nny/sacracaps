@@ -1,0 +1,26 @@
+﻿@model sacracaps.Models.Gorra
+@{ ViewData["Title"] = "Detalle de Gorra"; }
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="@(Model.UrlImagen ?? "https://via.placeholder.com/500")" class="img-fluid rounded shadow" />
+        </div>
+        <div class="col-md-6">
+            <h2>@Model.Nombre</h2>
+            <h4 class="text-muted">@Model.Marca</h4>
+            <h1 class="text-success my-4">$@Model.Precio</h1>
+            <p>Stock disponible: <strong>@Model.Stock</strong></p>
+            
+            <hr />
+            
+            @if(Model.Stock > 0)
+            {
+                <a asp-controller="Carrito" asp-action="Agregar" asp-route-id="@Model.Id" class="btn btn-primary btn-lg">
+                    Agregar al Carrito
+                </a>
+            }
+            <a asp-action="Index" class="btn btn-secondary btn-lg">Volver</a>
+        </div>
+    </div>
+</div>

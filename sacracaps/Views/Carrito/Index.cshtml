@@ -1,0 +1,70 @@
+﻿@model List<sacracaps.Models.Carrito>
+
+<h2>Tu Carrito de Compras</h2>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        Tu carrito está vacío. <a asp-controller="Home" asp-action="Index">Ir a comprar</a>
+    </div>
+}
+else
+{
+    <table class="table table-bordered mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                decimal totalGeneral = 0;
+            }
+
+            @foreach (var item in Model)
+            {
+                var subtotal = item.Producto.Precio * item.Cantidad;
+                totalGeneral += subtotal;
+
+                <tr>
+                    <td>@item.Producto.Nombre (@item.Producto.Marca)</td>
+                    <td>$@item.Producto.Precio</td>
+                    <td class="align-middle">
+                        <div class="btn-group" role="group">
+                            <a asp-action="Disminuir" asp-route-id="@item.Producto.Id" class="btn btn-sm btn-outline-secondary">
+                                -
+                            </a>
+
+                            <button type="button" class="btn btn-sm btn-light" disabled>
+                                @item.Cantidad
+                            </button>
+
+                            <a asp-action="Aumentar" asp-route-id="@item.Producto.Id" class="btn btn-sm btn-outline-secondary">
+                                +
+                            </a>
+                        </div>
+                    </td>
+                    <td>$@subtotal</td>
+                    <td>
+                        <a asp-action="Eliminar" asp-route-id="@item.Producto.Id" class="btn btn-sm btn-danger">Quitar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end"><strong>Total a Pagar:</strong></td>
+                <td colspan="2"><strong>$@totalGeneral</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex justify-content-between">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Seguir Comprando</a>
+        <a asp-controller="Compra" asp-action="Pagar" class="btn btn-success btn-lg">Proceder al Pago</a>
+    </div>
+}
